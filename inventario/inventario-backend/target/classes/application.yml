@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: inventario-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/inventario}
+    username: postgres
+    password: 854400gf
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
